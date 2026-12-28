@@ -9,6 +9,9 @@ SHELL := /bin/bash
 .PHONY: all check test load-graph conformance-coverage assertion-ordering-check ci-reach asset-package-check gdunit4 import clean
 
 GODOT ?= godot
+# Even with --headless, Godot reports a project it cannot run through zenity,
+# kdialog or xmessage. Without a desktop to reach, the message stays in the log.
+unexport DISPLAY WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS
 REPORTS := build/reports
 
 # The canonical corpus AND the cross-binding static guards live in the sibling
